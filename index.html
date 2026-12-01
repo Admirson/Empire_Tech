@@ -1,228 +1,231 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Empire-Tech - soluções simples em tecnologia">
-  <title>Empire-Tech</title>
-  <style>
-    :root {
-      --azul: #2563eb;
-      --azul-escuro: #1e40af;
-      --cinza: #4b5563;
-      --claro: #f8fafc;
-      --branco: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: #1f2937;
-      background: var(--claro);
-      line-height: 1.6;
-    }
-
-    header {
-      background: var(--branco);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    nav {
-      max-width: 1100px;
-      min-height: 68px;
-      margin: auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      color: var(--azul);
-      font-size: 1.35rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .menu {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .menu a {
-      color: var(--cinza);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .menu a:hover {
-      color: var(--azul);
-    }
-
-    .hero {
-      min-height: 520px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 64px 24px;
-      background: linear-gradient(135deg, #dbeafe, #eff6ff);
-    }
-
-    .hero div {
-      max-width: 760px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.3rem, 7vw, 4.5rem);
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 32px;
-      color: var(--cinza);
-      font-size: 1.1rem;
-    }
-
-    .botao {
-      display: inline-block;
-      border: none;
-      border-radius: 8px;
-      padding: 13px 22px;
-      background: var(--azul);
-      color: var(--branco);
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .botao:hover {
-      background: var(--azul-escuro);
-      transform: translateY(-2px);
-    }
-
-    section {
-      max-width: 1100px;
-      margin: auto;
-      padding: 72px 24px;
-    }
-
-    section h2 {
-      margin-bottom: 32px;
-      text-align: center;
-      font-size: 2rem;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--branco);
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-
-    .card h3 {
-      margin-bottom: 10px;
-      color: var(--azul);
-    }
-
-    .contato {
-      text-align: center;
-      background: #e0e7ff;
-      max-width: none;
-    }
-
-    .contato p {
-      margin: 0 auto 24px;
-      color: var(--cinza);
-    }
-
-    footer {
-      padding: 24px;
-      text-align: center;
-      color: var(--cinza);
-      background: var(--branco);
-    }
-
-    @media (max-width: 700px) {
-      nav {
-        padding: 12px 20px;
-      }
-
-      .menu {
-        gap: 12px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a192f">
+  <meta name="description" content="Empire Tech creates secure digital products, games, websites and mobile applications for ambitious people and businesses.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Empire Tech — Your Vision. One World. Infinite Possibilities.">
+  <meta property="og:description" content="Technology built around your ambition. Explore cybersecurity, web, mobile and game development by Empire Tech.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Empire Tech | Your Vision. One World. Infinite Possibilities.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"Empire Tech",
+    "description":"Technology company specializing in cybersecurity, game development, website development and mobile applications.",
+    "slogan":"Your Vision. One World. Infinite Possibilities.",
+    "email":"hello@empiretech.dev",
+    "sameAs":["https://www.facebook.com/"]
+  }
+  </script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header>
-    <nav aria-label="Navegação principal">
-      <a class="logo" href="#inicio">Empire-Tech</a>
-      <ul class="menu">
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="page-loader" id="page-loader" aria-hidden="true"><div class="loader-mark">E<span>.</span></div><div class="loader-line"></div></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="Empire Tech home"><span class="brand-icon">E<span>.</span></span><span class="brand-name">EMPIRE<span>TECH</span></span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#home" data-i18n="nav_home">Home</a><a href="#about" data-i18n="nav_about">About Us</a><a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a><a href="#games" data-i18n="nav_games">Games</a><a href="#applications" data-i18n="nav_apps">Applications</a>
+      <a href="#team" data-i18n="nav_team">Team</a><a href="#pricing" data-i18n="nav_pricing">Pricing</a><a href="#testimonials" data-i18n="nav_testimonials">Testimonials</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a><a href="#request" data-i18n="nav_request">Service Request</a>
+      <button class="nav-link" id="portal-link" data-i18n="nav_portal">Client Portal</button>
+      <a href="#admin" id="admin-link" hidden data-i18n="nav_admin">Admin Dashboard</a><a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
+    <div class="header-tools">
+      <label class="sr-only" for="language-select" data-i18n="language_label">Language</label>
+      <select id="language-select" class="language-select" aria-label="Language">
+        <option value="LI">EN</option><option value="LP">PT</option><option value="LF">FR</option>
+      </select>
+      <button class="theme-toggle icon-button" id="theme-toggle" aria-label="Toggle light and dark theme"><span class="theme-symbol">☼</span></button>
+      <button class="button button-small button-outline" id="auth-button" data-i18n="sign_in">Sign in</button>
+    </div>
   </header>
 
-  <main>
-    <div class="hero" id="inicio">
-      <div>
-        <h1>Tecnologia simples para grandes ideias</h1>
-        <p>A Empire-Tech cria soluções práticas, modernas e fáceis de usar para ajudar pessoas e empresas.</p>
-        <a class="botao" href="#servicos">Conhecer nossos serviços</a>
+  <main id="main">
+    <section class="hero section-dark" id="home">
+      <div class="hero-grid"></div><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="hero-content container">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="hero_eyebrow">INNOVATION WITHOUT BORDERS</span></div>
+        <h1><span data-i18n="hero_title_a">Your next big idea</span><br><span class="gradient-text" data-i18n="hero_title_b">starts here<span class="typing-cursor">_</span></span></h1>
+        <p class="hero-slogan">Your Vision. One World.<br class="mobile-break"> Infinite Possibilities.</p>
+        <p class="hero-copy" data-i18n="hero_copy">We turn ambitious ideas into secure, beautifully engineered digital experiences — built for people and businesses ready to move forward.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#request" data-i18n="request_service">Request Service <span>↗</span></a><a class="button button-glass" href="#services" data-i18n="explore_services">Explore Services <span>↓</span></a></div>
+        <a href="#film" class="watch-link"><span class="play-icon">▶</span><span data-i18n="watch_video">Watch our story</span><span class="watch-duration">01:24</span></a>
+        <div class="hero-trust"><div class="avatar-stack"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=64&q=80" alt=""><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=64&q=80" alt=""><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=64&q=80" alt=""><span>+</span></div><div><div class="trust-stars">★★★★★</div><small data-i18n="hero_trust">Trusted by teams around the world</small></div></div>
       </div>
-    </div>
+      <div class="hero-visual" aria-label="Abstract technology network">
+        <div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-ring ring-c"></div>
+        <div class="core-card glass-card"><div class="core-logo">E<span>.</span></div><div class="core-pulse"></div><div class="core-caption">EMPIRE TECH<br><small>BUILDING WHAT'S NEXT</small></div></div>
+        <div class="float-card float-code"><span class="mini-icon">⌘</span><div><b>Digital products</b><small>Designed to scale</small></div></div>
+        <div class="float-card float-secure"><span class="mini-icon">◈</span><div><b>Security first</b><small>Protected by design</small></div></div>
+        <div class="orbit-dot dot-a"></div><div class="orbit-dot dot-b"></div>
+      </div>
+      <div class="hero-bottom container"><span>01 — <span data-i18n="hero_bottom">MADE FOR WHAT'S NEXT</span></span><span class="scroll-cue">SCROLL TO EXPLORE <i>↓</i></span></div>
+    </section>
 
-    <section id="servicos">
-      <h2>Nossos serviços</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Criação de Sites</h3>
-          <p>Páginas modernas, responsivas e personalizadas para apresentar seu projeto.</p>
-        </article>
-        <article class="card">
-          <h3>Suporte Técnico</h3>
-          <p>Ajuda rápida para identificar problemas e manter seus equipamentos funcionando.</p>
-        </article>
-        <article class="card">
-          <h3>Consultoria</h3>
-          <p>Orientação clara para escolher as melhores ferramentas digitais para suas necessidades.</p>
-        </article>
+    <section class="stats-strip" aria-label="Company statistics">
+      <div class="container stats-grid">
+        <div class="stat"><strong data-count="50">0</strong><span>+</span><small data-i18n="stat_projects">Projects delivered</small></div>
+        <div class="stat"><strong data-count="20">0</strong><span>+</span><small data-i18n="stat_apps">Applications built</small></div>
+        <div class="stat"><strong data-count="15">0</strong><span>+</span><small data-i18n="stat_games">Games created</small></div>
+        <div class="stat"><strong data-count="100">0</strong><span>+</span><small data-i18n="stat_clients">Happy clients</small></div>
       </div>
     </section>
 
-    <section class="contato" id="contato">
-      <h2>Vamos conversar?</h2>
-      <p>Entre em contato e descubra como podemos ajudar no seu próximo projeto.</p>
-      <a class="botao" href="mailto:contato@empiretech.com">Enviar mensagem</a>
+    <section class="section film-section" id="film">
+      <div class="container film-grid">
+        <div class="film-frame">
+          <div class="film-cover"><div class="film-pattern"></div><div class="film-badge">EMPIRE<br>TECH<span>®</span></div><button class="film-play" id="film-play" aria-label="Play Empire Tech introduction">▶</button><span class="film-label">OUR VISION, IN MOTION</span></div>
+        </div>
+        <div class="film-copy"><span class="section-kicker" data-i18n="film_kicker">A WORLD OF POSSIBILITY</span><h2 data-i18n="film_title">Technology should<br>take you further.</h2><p data-i18n="film_copy">Meet the people and ideas behind Empire Tech. We bring cybersecurity, software, games and mobile experiences together to help you build what comes next.</p><div class="film-buttons"><a class="button button-primary" href="#about" data-i18n="discover_us">Discover Empire Tech <span>↗</span></a><a class="text-link" href="#contact" data-i18n="talk_team">Talk to our team <span>→</span></a></div><small class="muted" data-i18n="film_note">A short introduction to the Empire Tech vision</small></div>
+      </div>
     </section>
+
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-heading centered"><span class="section-kicker" data-i18n="about_kicker">WHO WE ARE</span><h2 data-i18n="about_title">We build with purpose.<br><span class="gradient-text">We deliver with care.</span></h2><p data-i18n="about_intro">A technology partner for every stage of your digital journey — from the first sketch to what's next.</p></div>
+        <div class="about-grid"><article class="about-story"><span class="story-number">01 / OUR MISSION</span><h3 data-i18n="mission_title">Your ambition, amplified.</h3><p data-i18n="mission_copy">To help businesses and individuals achieve digital success through innovative, accessible and secure technology. Every project starts with listening — and ends with something meaningful.</p><a class="text-link" href="#request" data-i18n="start_conversation">Start a conversation <span>→</span></a></article>
+          <article class="about-story vision-card"><span class="story-number">02 / OUR VISION</span><h3 data-i18n="vision_title">A better-connected world.</h3><p data-i18n="vision_copy">To become a global leader in software development, gaming and cybersecurity — creating technology that makes opportunity more open to everyone.</p><div class="vision-mark">∞</div></article></div>
+        <div class="values-row"><div class="value-item"><span>✳</span><b data-i18n="value_innovation">Innovation</b></div><div class="value-item"><span>✦</span><b data-i18n="value_excellence">Excellence</b></div><div class="value-item"><span>◈</span><b data-i18n="value_security">Security</b></div><div class="value-item"><span>⌘</span><b data-i18n="value_teamwork">Teamwork</b></div><div class="value-item"><span>♡</span><b data-i18n="value_customer">Customer first</b></div></div>
+      </div>
+    </section>
+
+    <section class="section services-section section-dark" id="services">
+      <div class="container"><div class="section-heading"><span class="section-kicker" data-i18n="services_kicker">WHAT WE DO</span><h2 data-i18n="services_title">One team.<br><span class="gradient-text">Every digital advantage.</span></h2><p data-i18n="services_intro">Specialist thinking across the technologies that move your business forward.</p></div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-top"><span class="service-icon">◈</span><span class="service-index">01</span></div><h3 data-i18n="service_cyber">Cybersecurity</h3><p data-i18n="service_cyber_copy">Stay ahead of threats with security that earns trust and keeps your business resilient.</p><ul><li data-i18n="cyber_1">Security audits & penetration testing</li><li data-i18n="cyber_2">Network monitoring & threat analysis</li><li data-i18n="cyber_3">Data protection & incident response</li></ul><a href="#request" class="service-cta" data-i18n="learn_more">Explore service <span>↗</span></a></article>
+          <article class="service-card"><div class="service-top"><span class="service-icon">✳</span><span class="service-index">02</span></div><h3 data-i18n="service_game">Game Development</h3><p data-i18n="service_game_copy">Create worlds players love with original games and thoughtful interactive experiences.</p><ul><li data-i18n="game_1">Mobile & PC games</li><li data-i18n="game_2">Educational experiences</li><li data-i18n="game_3">Custom gaming solutions</li></ul><a href="#request" class="service-cta" data-i18n="learn_more">Explore service <span>↗</span></a></article>
+          <article class="service-card"><div class="service-top"><span class="service-icon">⌘</span><span class="service-index">03</span></div><h3 data-i18n="service_web">Web Development</h3><p data-i18n="service_web_copy">Beautiful, high-performing websites and platforms built around your users.</p><ul><li data-i18n="web_1">Corporate & e-commerce websites</li><li data-i18n="web_2">Management systems & portals</li><li data-i18n="web_3">Accessible, responsive experiences</li></ul><a href="#request" class="service-cta" data-i18n="learn_more">Explore service <span>↗</span></a></article>
+          <article class="service-card"><div class="service-top"><span class="service-icon">▣</span><span class="service-index">04</span></div><h3 data-i18n="service_mobile">Mobile Development</h3><p data-i18n="service_mobile_copy">Put your service in people's hands with intuitive mobile and web applications.</p><ul><li data-i18n="mobile_1">Android & iOS applications</li><li data-i18n="mobile_2">Cross-platform solutions</li><li data-i18n="mobile_3">Progressive web applications</li></ul><a href="#request" class="service-cta" data-i18n="learn_more">Explore service <span>↗</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio-section" id="portfolio"><div class="container">
+      <div class="section-heading portfolio-heading"><div><span class="section-kicker" data-i18n="portfolio_kicker">SELECTED WORK</span><h2 data-i18n="portfolio_title">Built for a<br><span class="gradient-text">world in motion.</span></h2></div><p data-i18n="portfolio_intro">A glimpse at the ideas we've made real. Every project begins with a challenge and ends with a better way forward.</p></div>
+      <div class="portfolio-controls"><div class="filter-group" role="group" aria-label="Filter portfolio"><button class="filter-button active" data-filter="all" data-i18n="filter_all">All work</button><button class="filter-button" data-filter="web" data-i18n="filter_web">Websites</button><button class="filter-button" data-filter="apps" data-i18n="filter_apps">Apps</button><button class="filter-button" data-filter="games" data-i18n="filter_games">Games</button><button class="filter-button" data-filter="cyber" data-i18n="filter_cyber">Cybersecurity</button></div><label class="search-box"><span>⌕</span><input id="portfolio-search" type="search" placeholder="Search projects" data-i18n-placeholder="search_projects" aria-label="Search projects"></label></div>
+      <div class="portfolio-grid" id="portfolio-grid"></div><p class="empty-state" id="portfolio-empty" hidden data-i18n="no_projects">No projects match your search.</p>
+    </div></section>
+
+    <section class="section games-section section-dark" id="games"><div class="container"><div class="section-heading centered"><span class="section-kicker" data-i18n="games_kicker">PLAY YOUR NEXT CHAPTER</span><h2 data-i18n="games_title">Worlds worth<br><span class="gradient-text">getting lost in.</span></h2><p data-i18n="games_intro">Original concepts designed for curious minds and bold players.</p></div><div class="games-grid" id="games-grid"></div></div></section>
+
+    <section class="section apps-section" id="applications"><div class="container"><div class="section-heading"><span class="section-kicker" data-i18n="apps_kicker">MADE FOR YOUR EVERYDAY</span><h2 data-i18n="apps_title">Apps that make<br><span class="gradient-text">life work better.</span></h2><p data-i18n="apps_intro">Purpose-built digital tools, from your first tap to your next big decision.</p></div><div class="apps-grid" id="apps-grid"></div></div></section>
+
+    <section class="section stack-section"><div class="container stack-grid"><div><span class="section-kicker" data-i18n="stack_kicker">BUILT ON TRUSTED TECHNOLOGY</span><h2 data-i18n="stack_title">The right tools<br>for the right job.</h2><p data-i18n="stack_copy">We choose proven, modern technologies to deliver secure, maintainable and future-ready products.</p><a href="#request" class="text-link" data-i18n="discuss_stack">Discuss your project <span>→</span></a></div><div class="tech-grid"><span>JavaScript</span><span>React Native</span><span>Unity</span><span>Figma</span><span>Supabase</span><span>Node.js</span><span>PostgreSQL</span><span>Cloud</span></div></div></section>
+
+    <section class="section team-section section-dark" id="team"><div class="container"><div class="section-heading centered"><span class="section-kicker" data-i18n="team_kicker">THE PEOPLE BEHIND THE POSSIBILITIES</span><h2 data-i18n="team_title">Good people.<br><span class="gradient-text">Great work.</span></h2><p data-i18n="team_intro">A curious, collaborative team bringing craft and care to every challenge.</p></div><div class="leadership-grid">
+      <article class="leader-card"><img loading="lazy" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80" alt="Portrait placeholder for Mussa Sambo"><div><span data-i18n="president">President</span><h3>Mussa Sambo</h3></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80" alt="Portrait placeholder for Davide Izakel"><div><span data-i18n="vice_president">Vice-President</span><h3>Davide Izakel</h3></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80" alt="Portrait placeholder for Admirson Pires"><div><span data-i18n="web_app_lead">Web & App Development Lead</span><h3>Admirson Pires</h3></div></article>
+    </div><div class="departments-grid" id="departments-grid"></div></div></section>
+
+    <section class="section partners-section"><div class="container partners-inner"><div><span class="section-kicker" data-i18n="partners_kicker">A CONNECTED ECOSYSTEM</span><h2 data-i18n="partners_title">Technology we trust.</h2></div><div class="partner-logos" aria-label="Technology ecosystem"><span>Microsoft</span><span>cisco</span><span class="aws-word">aws</span><span>Google Cloud</span></div><small data-i18n="partners_note">Technology ecosystem — not a claim of formal partnership or certification.</small></div></section>
+
+    <section class="section pricing-section section-dark" id="pricing"><div class="container"><div class="section-heading centered"><span class="section-kicker" data-i18n="pricing_kicker">CLEAR VALUE, BUILT AROUND YOU</span><h2 data-i18n="pricing_title">The right place<br><span class="gradient-text">to begin.</span></h2><p data-i18n="pricing_intro">Every engagement is tailored. Choose a starting point and we'll shape the details together.</p><div class="billing-toggle"><span data-i18n="monthly">Monthly</span><button id="billing-toggle" class="switch" aria-label="Toggle annual pricing" aria-pressed="false"><span></span></button><span data-i18n="annual">Annual <em data-i18n="save_badge">Save 15%</em></span></div></div><div class="pricing-grid">
+      <article class="price-card"><span class="price-name" data-i18n="starter">Starter</span><p data-i18n="starter_copy">For a focused first step.</p><div class="price"><span class="currency">$</span><strong data-monthly="499" data-annual="424">499</strong><small data-i18n="per_month">/ project*</small></div><ul><li data-i18n="price_starter_1">One focused deliverable</li><li data-i18n="price_starter_2">Discovery & project plan</li><li data-i18n="price_starter_3">Dedicated project contact</li></ul><a href="#request" class="button button-outline" data-i18n="get_started">Get started <span>↗</span></a></article>
+      <article class="price-card featured-price"><div class="popular-tag" data-i18n="popular">MOST POPULAR</div><span class="price-name" data-i18n="business">Business</span><p data-i18n="business_copy">For teams ready to scale.</p><div class="price"><span class="currency">$</span><strong data-monthly="1499" data-annual="1274">1,499</strong><small data-i18n="per_month">/ project*</small></div><ul><li data-i18n="price_business_1">Multi-feature solution</li><li data-i18n="price_business_2">Security & quality review</li><li data-i18n="price_business_3">Priority team support</li></ul><a href="#request" class="button button-primary" data-i18n="get_started">Get started <span>↗</span></a></article>
+      <article class="price-card"><span class="price-name" data-i18n="enterprise">Enterprise</span><p data-i18n="enterprise_copy">For complex, ambitious needs.</p><div class="price"><strong class="price-custom" data-i18n="custom">Let's talk</strong></div><ul><li data-i18n="price_enterprise_1">Tailored scope & roadmap</li><li data-i18n="price_enterprise_2">Advanced security planning</li><li data-i18n="price_enterprise_3">Ongoing partnership options</li></ul><a href="#contact" class="button button-outline" data-i18n="contact_sales">Contact our team <span>↗</span></a></article>
+    </div><p class="pricing-footnote" data-i18n="pricing_note">*Illustrative starting points only. Final pricing depends on scope, timeline and requirements.</p></div></section>
+
+    <section class="section calculator-section"><div class="container calculator-grid"><div><span class="section-kicker" data-i18n="calculator_kicker">A HELPFUL FIRST ESTIMATE</span><h2 data-i18n="calculator_title">Let's make a<br><span class="gradient-text">rough plan.</span></h2><p data-i18n="calculator_copy">Choose a service and project size for a non-binding estimate. We'll confirm the details together.</p></div><div class="calculator-card"><label for="calc-service" data-i18n="calc_service">What are you building?</label><select id="calc-service"><option value="web" data-i18n="calc_web">Website or web application</option><option value="mobile" data-i18n="calc_mobile">Mobile application</option><option value="game" data-i18n="calc_game">Game development</option><option value="cyber" data-i18n="calc_cyber">Cybersecurity engagement</option></select><label for="calc-size" data-i18n="calc_size">Project scope</label><select id="calc-size"><option value="small" data-i18n="scope_small">Focused</option><option value="medium" data-i18n="scope_medium">Standard</option><option value="large" data-i18n="scope_large">Advanced</option></select><div class="estimate"><small data-i18n="estimate_label">Indicative range</small><strong id="estimate-value">$1,000 – $3,000</strong><span data-i18n="estimate_note">Final quote follows a discovery call.</span></div><a href="#request" class="button button-primary full-width" data-i18n="request_quote">Request a tailored quote <span>↗</span></a></div></div></section>
+
+    <section class="section timeline-section section-dark"><div class="container"><div class="section-heading centered"><span class="section-kicker" data-i18n="timeline_kicker">A CLEAR PATH FORWARD</span><h2 data-i18n="timeline_title">From first hello<br><span class="gradient-text">to launch day.</span></h2></div><div class="timeline"><article><span>01</span><h3 data-i18n="step_discover">Discover</h3><p data-i18n="step_discover_copy">We listen, ask the right questions and agree what success looks like.</p></article><article><span>02</span><h3 data-i18n="step_design">Design</h3><p data-i18n="step_design_copy">We shape the experience, scope and roadmap around your goals.</p></article><article><span>03</span><h3 data-i18n="step_build">Build</h3><p data-i18n="step_build_copy">We create, test and refine with clear communication throughout.</p></article><article><span>04</span><h3 data-i18n="step_launch">Launch</h3><p data-i18n="step_launch_copy">We help you go live and plan the next meaningful improvement.</p></article></div></div></section>
+
+    <section class="section compare-section"><div class="container compare-grid"><div><span class="section-kicker" data-i18n="compare_kicker">CHOOSE YOUR APPROACH</span><h2 data-i18n="compare_title">Build with<br><span class="gradient-text">confidence.</span></h2><p data-i18n="compare_copy">A quick guide to the kind of support that might fit your needs.</p></div><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th data-i18n="compare_feature">What matters</th><th data-i18n="starter">Starter</th><th data-i18n="business">Business</th><th data-i18n="enterprise">Enterprise</th></tr></thead><tbody><tr><td data-i18n="compare_scope">Project scope</td><td data-i18n="compare_focused">Focused</td><td data-i18n="compare_multi">Multi-feature</td><td data-i18n="compare_custom">Custom</td></tr><tr><td data-i18n="compare_security">Security review</td><td>✓</td><td>✓</td><td>✓+</td></tr><tr><td data-i18n="compare_support">Ongoing support</td><td data-i18n="compare_optional">Optional</td><td data-i18n="compare_priority">Priority</td><td data-i18n="compare_dedicated">Dedicated</td></tr><tr><td data-i18n="compare_best">Best suited to</td><td data-i18n="compare_individual">Individuals</td><td data-i18n="compare_smb">Growing teams</td><td data-i18n="compare_org">Large organisations</td></tr></tbody></table></div></div></section>
+
+    <section class="section testimonials-section section-dark" id="testimonials"><div class="container"><div class="testimonial-head"><div><span class="section-kicker" data-i18n="testimonials_kicker">KIND WORDS, REAL IMPACT</span><h2 data-i18n="testimonials_title">Good work speaks<br><span class="gradient-text">for itself.</span></h2></div><div class="slider-controls"><button id="testimonial-prev" aria-label="Previous testimonial">←</button><button id="testimonial-next" aria-label="Next testimonial">→</button></div></div><div class="testimonial-card" id="testimonial-card" aria-live="polite"></div><div class="slider-dots" id="testimonial-dots"></div></div></section>
+
+    <section class="section faq-section" id="faq"><div class="container faq-grid"><div><span class="section-kicker" data-i18n="faq_kicker">GOOD QUESTIONS</span><h2 data-i18n="faq_title">A few things<br><span class="gradient-text">you might wonder.</span></h2><p data-i18n="faq_intro">Still have questions? We’re happy to help you find the right next step.</p><a href="#contact" class="text-link" data-i18n="ask_question">Ask us anything <span>→</span></a></div><div class="faq-list" id="faq-list"></div></div></section>
+
+    <section class="section request-section section-dark" id="request"><div class="container request-grid"><div class="request-intro"><span class="section-kicker" data-i18n="request_kicker">TELL US WHAT YOU HAVE IN MIND</span><h2 data-i18n="request_title">Let's build<br><span class="gradient-text">something great.</span></h2><p data-i18n="request_intro">Share a few details and our team will be in touch to understand your goals and explore the right solution.</p><div class="request-promise"><span>↗</span><div><b data-i18n="request_promise_title">A real conversation, not a sales script.</b><small data-i18n="request_promise_copy">We’ll review your brief and respond with thoughtful next steps.</small></div></div><div class="request-contact"><span>✉</span><a href="mailto:hello@empiretech.dev">hello@empiretech.dev</a></div></div>
+      <form class="request-form glass-card" id="request-form">
+        <div class="form-heading"><h3 data-i18n="request_form_title">Project brief</h3><span data-i18n="required_note">* Required fields</span></div>
+        <div class="form-row"><label><span data-i18n="full_name">Full name *</span><input name="full_name" autocomplete="name" required maxlength="120" data-i18n-placeholder="name_placeholder" placeholder="Your name"></label><label><span data-i18n="email">Email address *</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@company.com"></label></div>
+        <div class="form-row"><label><span data-i18n="phone">Phone</span><input type="tel" name="phone" autocomplete="tel" maxlength="40" pattern="\+?[0-9\s().-]{7,40}" placeholder="+1 555 000 0000"></label><label><span data-i18n="company">Company</span><input name="company" autocomplete="organization" maxlength="150" data-i18n-placeholder="company_placeholder" placeholder="Company name"></label></div>
+        <div class="form-row"><label><span data-i18n="service_required">Service required *</span><select name="service_type" required><option value="" data-i18n="select_service">Choose a service</option><option value="Cybersecurity" data-i18n="service_cyber">Cybersecurity</option><option value="Game Development" data-i18n="service_game">Game Development</option><option value="Web Development" data-i18n="service_web">Web Development</option><option value="Mobile Development" data-i18n="service_mobile">Mobile Development</option><option value="Other" data-i18n="other_service">Something else</option></select></label><label><span data-i18n="budget">Estimated budget</span><select name="budget"><option value="" data-i18n="budget_flexible">Not sure yet</option><option value="500" data-i18n="budget_1">Under $1,000</option><option value="3000">$1,000–$5,000</option><option value="12500">$5,000–$20,000</option><option value="20000">$20,000+</option></select></label></div>
+        <label><span data-i18n="project_description">Project description *</span><textarea name="project_description" required maxlength="5000" rows="3" data-i18n-placeholder="project_placeholder" placeholder="What would you like to achieve?"></textarea></label>
+        <div class="form-row"><label><span data-i18n="requirements">Requirements</span><textarea name="requirements" maxlength="3000" rows="2" data-i18n-placeholder="requirements_placeholder" placeholder="Any essential features or constraints?"></textarea></label><label><span data-i18n="deadline">Target deadline</span><input type="date" name="deadline" id="request-deadline"></label></div>
+        <p class="form-note" data-i18n="account_required">Sign in or create an account to securely save and track your request.</p>
+        <label class="check-label"><input type="checkbox" name="consent" required><span data-i18n="consent_text">I agree to be contacted about this project. *</span></label>
+        <button class="button button-primary full-width" type="submit" data-i18n="submit_request">Send project request <span>↗</span></button><p class="form-status" id="request-status" role="status"></p>
+      </form>
+    </div></section>
+
+    <section class="section portal-section" id="portal"><div class="container">
+      <div class="portal-welcome"><div><span class="section-kicker" data-i18n="portal_kicker">YOUR EMPIRE TECH SPACE</span><h2><span data-i18n="welcome">Welcome</span><span id="portal-user-name"></span><span class="gradient-text">.</span></h2><p data-i18n="portal_intro">Your projects, requests and next steps — all in one place.</p></div><button class="button button-outline" id="sign-out-button" data-i18n="sign_out" hidden>Sign out</button></div>
+      <div class="portal-notice" id="supabase-notice" role="status" hidden></div>
+      <div class="portal-grid"><div class="portal-main">
+        <section class="portal-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="your_requests">YOUR REQUESTS</span><h3 data-i18n="request_activity">Project activity</h3></div><span class="panel-count" id="request-count">0</span></div><div class="request-list" id="client-requests"></div></section>
+        <section class="portal-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="task_manager">PERSONAL TASKS</span><h3 data-i18n="my_tasks">My tasks</h3></div><span class="panel-count" id="task-count">0</span></div>
+          <form id="task-form" class="task-form"><input name="title" required maxlength="160" data-i18n-placeholder="task_title" placeholder="What needs doing?"><input name="description" maxlength="500" data-i18n-placeholder="task_detail" placeholder="Add a note (optional)"><button class="button button-primary button-small" type="submit" data-i18n="add_task">Add task +</button></form>
+          <div class="task-tools"><input id="task-search" type="search" data-i18n-placeholder="search_tasks" placeholder="Search tasks"><select id="task-filter" aria-label="Filter tasks"><option value="all" data-i18n="filter_all_tasks">All tasks</option><option value="open" data-i18n="filter_open">In progress</option><option value="done" data-i18n="filter_done">Completed</option></select></div><div id="task-list" class="task-list"></div>
+        </section>
+      </div><aside class="portal-side"><section class="portal-panel profile-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="profile">PROFILE</span><h3 data-i18n="account_details">Account details</h3></div><span class="profile-avatar" id="profile-avatar">E</span></div><form id="profile-form"><label><span data-i18n="full_name_plain">Full name</span><input name="full_name" maxlength="120" required></label><label><span data-i18n="email">Email address</span><input name="email" type="email" disabled></label><button class="button button-outline full-width" type="submit" data-i18n="save_profile">Save profile</button><p class="form-status" id="profile-status" role="status"></p></form></section><section class="portal-panel notifications-panel"><span class="section-kicker" data-i18n="notifications">UPDATES</span><h3 data-i18n="notifications_title">Notifications</h3><p data-i18n="notifications_copy">Your project updates will appear here when available.</p><div id="notifications-list"></div></section></aside></div>
+    </div></section>
+
+    <section class="section admin-section section-dark" id="admin">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker" data-i18n="admin_kicker">ADMINISTRATION</span>
+          <h2 data-i18n="admin_title">Admin dashboard</h2>
+          <p data-i18n="admin_intro">Administrative data is available only through server-enforced roles and row-level security.</p>
+        </div>
+        <div class="admin-safety glass-card" id="admin-safety">
+          <span class="service-icon">◈</span>
+          <div>
+            <h3 data-i18n="admin_safety_title">Admin access requires secure database policies</h3>
+            <p data-i18n="admin_safety_copy">Admin access is verified using trusted Supabase app metadata and matching row-level security policies. Set the role claim only from a trusted server using the Supabase Admin API; never expose a service-role key in this website.</p>
+          </div>
+        </div>
+        <div id="admin-dashboard" hidden>
+          <div class="admin-metrics">
+            <article class="admin-metric"><span data-i18n="admin_total_requests">Total requests</span><strong id="admin-request-total">—</strong></article>
+            <article class="admin-metric"><span data-i18n="admin_total_users">Total users</span><strong id="admin-user-total">—</strong></article>
+            <article class="admin-metric"><span data-i18n="admin_total_projects">Projects</span><strong id="admin-project-total">—</strong></article>
+            <article class="admin-metric"><span data-i18n="admin_revenue">Revenue</span><strong>—</strong><small data-i18n="admin_revenue_note">Not tracked in the current database.</small></article>
+          </div>
+          <div class="admin-activity glass-card">
+            <div class="panel-heading"><div><span class="section-kicker" data-i18n="admin_recent">LATEST ACTIVITY</span><h3 data-i18n="admin_manage_requests">Request management</h3></div></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th scope="col" data-i18n="admin_client">Client</th><th scope="col" data-i18n="service_required">Service</th><th scope="col" data-i18n="request_status_prefix">Status</th><th scope="col" data-i18n="request_date_prefix">Submitted</th></tr></thead>
+                <tbody id="admin-request-rows"></tbody>
+              </table>
+            </div>
+            <p class="form-status" id="admin-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact"><div class="container"><div class="contact-grid"><div><span class="section-kicker" data-i18n="contact_kicker">LET'S TALK ABOUT WHAT'S NEXT</span><h2 data-i18n="contact_title">Your next chapter<br><span class="gradient-text">starts with hello.</span></h2><p data-i18n="contact_copy">Whether you have a detailed brief or just the beginning of an idea, we're ready to listen.</p><div class="contact-cards"><a class="contact-card" href="mailto:hello@empiretech.dev"><span>✉</span><div><small data-i18n="email_us">EMAIL US</small><b>hello@empiretech.dev</b></div><i>↗</i></a><a class="contact-card" href="#request"><span>⌖</span><div><small data-i18n="start_project">START A PROJECT</small><b data-i18n="tell_us_idea">Tell us your idea</b></div><i>↗</i></a></div></div><div class="map-card"><div class="map-grid-art"></div><div class="map-pin">E<span>.</span></div><div class="map-caption"><b data-i18n="global_mindset">A global mindset</b><small data-i18n="global_copy">Working with people and teams wherever they are.</small></div><span class="map-coordinate">WORLDWIDE · REMOTE FRIENDLY</span></div></div></div></section>
+
+    <section class="newsletter-section"><div class="container newsletter-inner"><div><span class="section-kicker" data-i18n="newsletter_kicker">OCCASIONAL NOTES, USEFUL IDEAS</span><h2 data-i18n="newsletter_title">Stay curious.</h2><p data-i18n="newsletter_copy">Get thoughtful updates on technology, security and building well.</p></div><form id="newsletter-form" class="newsletter-form"><label class="sr-only" for="newsletter-email" data-i18n="email">Email address</label><input id="newsletter-email" type="email" required maxlength="254" placeholder="Your email address" data-i18n-placeholder="newsletter_email"><button type="submit" class="button button-primary" data-i18n="subscribe">Subscribe <span>↗</span></button><p id="newsletter-status" class="form-status" role="status"></p></form></div></section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Empire-Tech. Todos os direitos reservados.</p>
-  </footer>
+  <footer class="site-footer"><div class="container"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-icon">E<span>.</span></span><span class="brand-name">EMPIRE<span>TECH</span></span></a><p data-i18n="footer_tagline">Your Vision. One World.<br>Infinite Possibilities.</p><div class="social-links"><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a></div></div><div class="footer-links"><div><b data-i18n="footer_explore">Explore</b><a href="#about" data-i18n="nav_about">About Us</a><a href="#services" data-i18n="nav_services">Services</a><a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a><a href="#team" data-i18n="nav_team">Team</a></div><div><b data-i18n="footer_services">Services</b><a href="#services" data-i18n="service_cyber">Cybersecurity</a><a href="#services" data-i18n="service_game">Game Development</a><a href="#services" data-i18n="service_web">Web Development</a><a href="#services" data-i18n="service_mobile">Mobile Development</a></div><div><b data-i18n="footer_connect">Connect</b><a href="#request" data-i18n="nav_request">Service Request</a><button class="footer-portal" id="footer-portal" data-i18n="nav_portal">Client Portal</button><a href="mailto:hello@empiretech.dev">hello@empiretech.dev</a></div></div></div><div class="footer-bottom"><span>© <span id="current-year"></span> Empire Tech. <span data-i18n="rights">All rights reserved.</span></span><div><a href="#privacy" id="privacy-link" data-i18n="privacy">Privacy</a><a href="#cookies" id="cookie-settings" data-i18n="cookie_settings">Cookie settings</a></div><span data-i18n="footer_note">Designed for possibility.</span></div></div></footer>
+
+  <a href="https://wa.me/?text=Hello%20Empire%20Tech" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contact Empire Tech on WhatsApp">◉</a>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+  <button class="chat-launcher" id="chat-launcher" aria-label="Open chat">✳<span class="chat-ping"></span></button>
+  <aside class="chat-widget" id="chat-widget" aria-label="Chat simulation" hidden><div class="chat-head"><b data-i18n="chat_title">Empire Tech chat</b><button id="chat-close" aria-label="Close chat">×</button></div><div class="chat-body"><p data-i18n="chat_greeting">Hello! How can we help you today?</p><a href="#request" class="chat-quick" data-i18n="chat_project">I have a project in mind</a><a href="#services" class="chat-quick" data-i18n="chat_services">Tell me about your services</a><small data-i18n="chat_note">This demo chat does not send messages. Use our project form and we'll get back to you.</small></div></aside>
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie notice" hidden><div><b data-i18n="cookie_title">Your privacy matters</b><p data-i18n="cookie_copy">This site uses essential session storage for sign-in. Language and theme preferences are saved on this device.</p></div><button id="cookie-accept" class="button button-small button-primary" data-i18n="cookie_ok">Got it</button></div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title"><button class="dialog-close" id="auth-close" aria-label="Close">×</button><div class="dialog-brand">E<span>.</span></div><span class="section-kicker" data-i18n="portal_kicker">YOUR EMPIRE TECH SPACE</span><h2 id="auth-title" data-i18n="auth_signin_title">Welcome back</h2><p class="auth-intro" id="auth-intro" data-i18n="auth_signin_copy">Sign in to access your client portal and project updates.</p><div class="auth-tabs"><button class="auth-tab active" data-auth-mode="signin" data-i18n="sign_in">Sign in</button><button class="auth-tab" data-auth-mode="signup" data-i18n="create_account">Create account</button></div><form id="auth-form"><label id="auth-name-wrap" hidden><span data-i18n="full_name_plain">Full name</span><input id="auth-name" name="full_name" autocomplete="name" maxlength="120"></label><label><span data-i18n="email">Email address</span><input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254"></label><label id="auth-password-wrap"><span data-i18n="password">Password</span><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required></label><button type="button" class="forgot-link" id="forgot-password" data-i18n="forgot_password">Forgot password?</button><button class="button button-primary full-width" id="auth-submit" type="submit" data-i18n="sign_in">Sign in</button><p class="form-status" id="auth-status" role="status"></p></form><p class="auth-security" data-i18n="auth_security">Your account is protected with Supabase Authentication.</p></dialog>
 </body>
 </html>
