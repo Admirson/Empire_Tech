@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Empire-Tech - soluções simples em tecnologia">
+  <title>Empire-Tech</title>
+  <style>
+    :root {
+      --azul: #2563eb;
+      --azul-escuro: #1e40af;
+      --cinza: #4b5563;
+      --claro: #f8fafc;
+      --branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2937;
+      background: var(--claro);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--branco);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      max-width: 1100px;
+      min-height: 68px;
+      margin: auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: var(--azul);
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .menu a {
+      color: var(--cinza);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .menu a:hover {
+      color: var(--azul);
+    }
+
+    .hero {
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 64px 24px;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    }
+
+    .hero div {
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 7vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      color: var(--cinza);
+      font-size: 1.1rem;
+    }
+
+    .botao {
+      display: inline-block;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 22px;
+      background: var(--azul);
+      color: var(--branco);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .botao:hover {
+      background: var(--azul-escuro);
+      transform: translateY(-2px);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 72px 24px;
+    }
+
+    section h2 {
+      margin-bottom: 32px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--branco);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--azul);
+    }
+
+    .contato {
+      text-align: center;
+      background: #e0e7ff;
+      max-width: none;
+    }
+
+    .contato p {
+      margin: 0 auto 24px;
+      color: var(--cinza);
+    }
+
+    footer {
+      padding: 24px;
+      text-align: center;
+      color: var(--cinza);
+      background: var(--branco);
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        padding: 12px 20px;
+      }
+
+      .menu {
+        gap: 12px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Navegação principal">
+      <a class="logo" href="#inicio">Empire-Tech</a>
+      <ul class="menu">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="inicio">
+      <div>
+        <h1>Tecnologia simples para grandes ideias</h1>
+        <p>A Empire-Tech cria soluções práticas, modernas e fáceis de usar para ajudar pessoas e empresas.</p>
+        <a class="botao" href="#servicos">Conhecer nossos serviços</a>
+      </div>
+    </div>
+
+    <section id="servicos">
+      <h2>Nossos serviços</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Criação de Sites</h3>
+          <p>Páginas modernas, responsivas e personalizadas para apresentar seu projeto.</p>
+        </article>
+        <article class="card">
+          <h3>Suporte Técnico</h3>
+          <p>Ajuda rápida para identificar problemas e manter seus equipamentos funcionando.</p>
+        </article>
+        <article class="card">
+          <h3>Consultoria</h3>
+          <p>Orientação clara para escolher as melhores ferramentas digitais para suas necessidades.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <h2>Vamos conversar?</h2>
+      <p>Entre em contato e descubra como podemos ajudar no seu próximo projeto.</p>
+      <a class="botao" href="mailto:contato@empiretech.com">Enviar mensagem</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Empire-Tech. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
