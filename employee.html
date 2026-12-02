@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Workspace | Empire Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase.js"></script>
+  <script defer src="auth.js"></script>
+  <script defer src="protected-pages.js"></script>
+</head>
+<body class="protected-page">
+  <header class="site-header" id="top">
+	<a class="brand" href="index.html"><span class="brand-icon">E<span>.</span></span><span class="brand-name">EMPIRE<span>TECH</span></span></a>
+	<nav class="main-nav" aria-label="Employee navigation">
+	  <a href="index.html">Home</a>
+	  <a href="portal.html">Client Portal</a>
+	</nav>
+	<div class="header-tools">
+	  <button class="theme-toggle icon-button" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><span class="theme-symbol">☼</span></button>
+	  <button class="button button-small button-outline" id="sign-out-button" type="button">Sign out</button>
+	</div>
+  </header>
+
+  <main class="section admin-section section-dark" id="employee-dashboard" hidden>
+	<div class="container">
+	  <div class="section-heading">
+		<span class="section-kicker">EMPLOYEE WORKSPACE</span>
+		<h1>Welcome, <span id="employee-name"></span>.</h1>
+		<p>Review your assigned requests, confirm assignments and keep progress up to date.</p>
+	  </div>
+	  <div class="portal-notice" id="employee-status" role="status" hidden></div>
+	  <div class="admin-metrics employee-metrics">
+		<article class="admin-metric"><span>Assigned requests</span><strong id="employee-assigned-total">0</strong></article>
+		<article class="admin-metric"><span>In progress</span><strong id="employee-active-total">0</strong></article>
+		<article class="admin-metric"><span>Completed</span><strong id="employee-completed-total">0</strong></article>
+		<article class="admin-metric"><span>Due dates</span><strong id="employee-due-total">0</strong></article>
+	  </div>
+	  <section class="admin-activity glass-card employee-requests-panel">
+		<div class="panel-heading"><div><span class="section-kicker">ASSIGNED REQUESTS</span><h2>Work queue</h2></div></div>
+		<div id="employee-request-list"><p class="empty-panel">Loading assigned requests...</p></div>
+	  </section>
+	</div>
+  </main>
+</body>
+</html>

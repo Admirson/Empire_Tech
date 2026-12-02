@@ -29,6 +29,7 @@
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase.js"></script>
+  <script defer src="auth.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -42,8 +43,8 @@
       <a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a><a href="#games" data-i18n="nav_games">Games</a><a href="#applications" data-i18n="nav_apps">Applications</a>
       <a href="#team" data-i18n="nav_team">Team</a><a href="#pricing" data-i18n="nav_pricing">Pricing</a><a href="#testimonials" data-i18n="nav_testimonials">Testimonials</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a><a href="#request" data-i18n="nav_request">Service Request</a>
-      <button class="nav-link" id="portal-link" data-i18n="nav_portal">Client Portal</button>
-      <a href="#admin" id="admin-link" hidden data-i18n="nav_admin">Admin Dashboard</a><a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a href="portal.html" class="nav-link" id="portal-link" data-i18n="nav_portal">Client Portal</a>
+      <a href="admin.html" id="admin-link" hidden data-i18n="nav_admin">Admin Dashboard</a><a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="header-tools">
       <label class="sr-only" for="language-select" data-i18n="language_label">Language</label>
@@ -152,65 +153,8 @@
     <section class="section faq-section" id="faq"><div class="container faq-grid"><div><span class="section-kicker" data-i18n="faq_kicker">GOOD QUESTIONS</span><h2 data-i18n="faq_title">A few things<br><span class="gradient-text">you might wonder.</span></h2><p data-i18n="faq_intro">Still have questions? We’re happy to help you find the right next step.</p><a href="#contact" class="text-link" data-i18n="ask_question">Ask us anything <span>→</span></a></div><div class="faq-list" id="faq-list"></div></div></section>
 
     <section class="section request-section section-dark" id="request"><div class="container request-grid"><div class="request-intro"><span class="section-kicker" data-i18n="request_kicker">TELL US WHAT YOU HAVE IN MIND</span><h2 data-i18n="request_title">Let's build<br><span class="gradient-text">something great.</span></h2><p data-i18n="request_intro">Share a few details and our team will be in touch to understand your goals and explore the right solution.</p><div class="request-promise"><span>↗</span><div><b data-i18n="request_promise_title">A real conversation, not a sales script.</b><small data-i18n="request_promise_copy">We’ll review your brief and respond with thoughtful next steps.</small></div></div><div class="request-contact"><span>✉</span><a href="mailto:hello@empiretech.dev">hello@empiretech.dev</a></div></div>
-      <form class="request-form glass-card" id="request-form">
-        <div class="form-heading"><h3 data-i18n="request_form_title">Project brief</h3><span data-i18n="required_note">* Required fields</span></div>
-        <div class="form-row"><label><span data-i18n="full_name">Full name *</span><input name="full_name" autocomplete="name" required maxlength="120" data-i18n-placeholder="name_placeholder" placeholder="Your name"></label><label><span data-i18n="email">Email address *</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@company.com"></label></div>
-        <div class="form-row"><label><span data-i18n="phone">Phone</span><input type="tel" name="phone" autocomplete="tel" maxlength="40" pattern="\+?[0-9\s().-]{7,40}" placeholder="+1 555 000 0000"></label><label><span data-i18n="company">Company</span><input name="company" autocomplete="organization" maxlength="150" data-i18n-placeholder="company_placeholder" placeholder="Company name"></label></div>
-        <div class="form-row"><label><span data-i18n="service_required">Service required *</span><select name="service_type" required><option value="" data-i18n="select_service">Choose a service</option><option value="Cybersecurity" data-i18n="service_cyber">Cybersecurity</option><option value="Game Development" data-i18n="service_game">Game Development</option><option value="Web Development" data-i18n="service_web">Web Development</option><option value="Mobile Development" data-i18n="service_mobile">Mobile Development</option><option value="Other" data-i18n="other_service">Something else</option></select></label><label><span data-i18n="budget">Estimated budget</span><select name="budget"><option value="" data-i18n="budget_flexible">Not sure yet</option><option value="500" data-i18n="budget_1">Under $1,000</option><option value="3000">$1,000–$5,000</option><option value="12500">$5,000–$20,000</option><option value="20000">$20,000+</option></select></label></div>
-        <label><span data-i18n="project_description">Project description *</span><textarea name="project_description" required maxlength="5000" rows="3" data-i18n-placeholder="project_placeholder" placeholder="What would you like to achieve?"></textarea></label>
-        <div class="form-row"><label><span data-i18n="requirements">Requirements</span><textarea name="requirements" maxlength="3000" rows="2" data-i18n-placeholder="requirements_placeholder" placeholder="Any essential features or constraints?"></textarea></label><label><span data-i18n="deadline">Target deadline</span><input type="date" name="deadline" id="request-deadline"></label></div>
-        <p class="form-note" data-i18n="account_required">Sign in or create an account to securely save and track your request.</p>
-        <label class="check-label"><input type="checkbox" name="consent" required><span data-i18n="consent_text">I agree to be contacted about this project. *</span></label>
-        <button class="button button-primary full-width" type="submit" data-i18n="submit_request">Send project request <span>↗</span></button><p class="form-status" id="request-status" role="status"></p>
-      </form>
+      <div class="request-form glass-card portal-cta-card"><div class="form-heading"><h3>Ready to share your brief?</h3></div><p>Sign in to the secure client portal to submit a request, follow progress and keep project information in one place.</p><a class="button button-primary full-width" href="portal.html" id="public-portal-cta">Access client portal <span>↗</span></a><p class="form-note">New here? Create an account from the portal sign-in screen.</p></div>
     </div></section>
-
-    <section class="section portal-section" id="portal"><div class="container">
-      <div class="portal-welcome"><div><span class="section-kicker" data-i18n="portal_kicker">YOUR EMPIRE TECH SPACE</span><h2><span data-i18n="welcome">Welcome</span><span id="portal-user-name"></span><span class="gradient-text">.</span></h2><p data-i18n="portal_intro">Your projects, requests and next steps — all in one place.</p></div><button class="button button-outline" id="sign-out-button" data-i18n="sign_out" hidden>Sign out</button></div>
-      <div class="portal-notice" id="supabase-notice" role="status" hidden></div>
-      <div class="portal-grid"><div class="portal-main">
-        <section class="portal-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="your_requests">YOUR REQUESTS</span><h3 data-i18n="request_activity">Project activity</h3></div><span class="panel-count" id="request-count">0</span></div><div class="request-list" id="client-requests"></div></section>
-        <section class="portal-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="task_manager">PERSONAL TASKS</span><h3 data-i18n="my_tasks">My tasks</h3></div><span class="panel-count" id="task-count">0</span></div>
-          <form id="task-form" class="task-form"><input name="title" required maxlength="160" data-i18n-placeholder="task_title" placeholder="What needs doing?"><input name="description" maxlength="500" data-i18n-placeholder="task_detail" placeholder="Add a note (optional)"><button class="button button-primary button-small" type="submit" data-i18n="add_task">Add task +</button></form>
-          <div class="task-tools"><input id="task-search" type="search" data-i18n-placeholder="search_tasks" placeholder="Search tasks"><select id="task-filter" aria-label="Filter tasks"><option value="all" data-i18n="filter_all_tasks">All tasks</option><option value="open" data-i18n="filter_open">In progress</option><option value="done" data-i18n="filter_done">Completed</option></select></div><div id="task-list" class="task-list"></div>
-        </section>
-      </div><aside class="portal-side"><section class="portal-panel profile-panel"><div class="panel-heading"><div><span class="section-kicker" data-i18n="profile">PROFILE</span><h3 data-i18n="account_details">Account details</h3></div><span class="profile-avatar" id="profile-avatar">E</span></div><form id="profile-form"><label><span data-i18n="full_name_plain">Full name</span><input name="full_name" maxlength="120" required></label><label><span data-i18n="email">Email address</span><input name="email" type="email" disabled></label><button class="button button-outline full-width" type="submit" data-i18n="save_profile">Save profile</button><p class="form-status" id="profile-status" role="status"></p></form></section><section class="portal-panel notifications-panel"><span class="section-kicker" data-i18n="notifications">UPDATES</span><h3 data-i18n="notifications_title">Notifications</h3><p data-i18n="notifications_copy">Your project updates will appear here when available.</p><div id="notifications-list"></div></section></aside></div>
-    </div></section>
-
-    <section class="section admin-section section-dark" id="admin">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker" data-i18n="admin_kicker">ADMINISTRATION</span>
-          <h2 data-i18n="admin_title">Admin dashboard</h2>
-          <p data-i18n="admin_intro">Administrative data is available only through server-enforced roles and row-level security.</p>
-        </div>
-        <div class="admin-safety glass-card" id="admin-safety">
-          <span class="service-icon">◈</span>
-          <div>
-            <h3 data-i18n="admin_safety_title">Admin access requires secure database policies</h3>
-            <p data-i18n="admin_safety_copy">Admin access is verified using trusted Supabase app metadata and matching row-level security policies. Set the role claim only from a trusted server using the Supabase Admin API; never expose a service-role key in this website.</p>
-          </div>
-        </div>
-        <div id="admin-dashboard" hidden>
-          <div class="admin-metrics">
-            <article class="admin-metric"><span data-i18n="admin_total_requests">Total requests</span><strong id="admin-request-total">—</strong></article>
-            <article class="admin-metric"><span data-i18n="admin_total_users">Total users</span><strong id="admin-user-total">—</strong></article>
-            <article class="admin-metric"><span data-i18n="admin_total_projects">Projects</span><strong id="admin-project-total">—</strong></article>
-            <article class="admin-metric"><span data-i18n="admin_revenue">Revenue</span><strong>—</strong><small data-i18n="admin_revenue_note">Not tracked in the current database.</small></article>
-          </div>
-          <div class="admin-activity glass-card">
-            <div class="panel-heading"><div><span class="section-kicker" data-i18n="admin_recent">LATEST ACTIVITY</span><h3 data-i18n="admin_manage_requests">Request management</h3></div></div>
-            <div class="admin-table-wrap">
-              <table class="admin-table">
-                <thead><tr><th scope="col" data-i18n="admin_client">Client</th><th scope="col" data-i18n="service_required">Service</th><th scope="col" data-i18n="request_status_prefix">Status</th><th scope="col" data-i18n="request_date_prefix">Submitted</th></tr></thead>
-                <tbody id="admin-request-rows"></tbody>
-              </table>
-            </div>
-            <p class="form-status" id="admin-status" role="status"></p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="section contact-section" id="contact"><div class="container"><div class="contact-grid"><div><span class="section-kicker" data-i18n="contact_kicker">LET'S TALK ABOUT WHAT'S NEXT</span><h2 data-i18n="contact_title">Your next chapter<br><span class="gradient-text">starts with hello.</span></h2><p data-i18n="contact_copy">Whether you have a detailed brief or just the beginning of an idea, we're ready to listen.</p><div class="contact-cards"><a class="contact-card" href="mailto:hello@empiretech.dev"><span>✉</span><div><small data-i18n="email_us">EMAIL US</small><b>hello@empiretech.dev</b></div><i>↗</i></a><a class="contact-card" href="#request"><span>⌖</span><div><small data-i18n="start_project">START A PROJECT</small><b data-i18n="tell_us_idea">Tell us your idea</b></div><i>↗</i></a></div></div><div class="map-card"><div class="map-grid-art"></div><div class="map-pin">E<span>.</span></div><div class="map-caption"><b data-i18n="global_mindset">A global mindset</b><small data-i18n="global_copy">Working with people and teams wherever they are.</small></div><span class="map-coordinate">WORLDWIDE · REMOTE FRIENDLY</span></div></div></div></section>
 

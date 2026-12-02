@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Empire Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase.js"></script>
+	<script defer src="auth.js"></script>
+  <script defer src="protected-pages.js"></script>
+</head>
+<body class="protected-page">
+  <header class="site-header" id="top">
+	<a class="brand" href="index.html"><span class="brand-icon">E<span>.</span></span><span class="brand-name">EMPIRE<span>TECH</span></span></a>
+	<nav class="main-nav" aria-label="Admin navigation">
+	  <a href="index.html">Home</a>
+	  <a href="portal.html">Client Portal</a>
+	</nav>
+		<div class="header-tools"><button class="theme-toggle icon-button" id="theme-toggle" type="button" aria-label="Toggle light and dark theme"><span class="theme-symbol">☼</span></button><button class="button button-small button-outline" id="sign-out-button" type="button">Sign out</button></div>
+  </header>
+
+  <main class="section admin-section section-dark" id="admin">
+	<div class="container admin-layout">
+	  <aside class="admin-sidebar" aria-label="Admin sections">
+		<a class="admin-sidebar-brand" href="index.html"><span class="brand-icon">E<span>.</span></span><strong>EMPIRE TECH</strong></a>
+		<nav>
+		  <a class="active" href="#admin-overview">Dashboard</a>
+		  <a href="#admin-requests">Pedidos</a>
+		  <a href="#admin-projects">Projetos</a>
+		  <a href="#admin-conversations">Conversas</a>
+		  <a href="#admin-finance">Finanças</a>
+		  <a href="#admin-users">Utilizadores</a>
+		  <a href="#admin-reports">Relatórios</a>
+		</nav>
+		<a class="button button-primary full-width" href="portal.html">Client Portal</a>
+	  </aside>
+	  <div class="admin-content">
+	  <div class="section-heading">
+		<span class="section-kicker">ADMINISTRATION</span>
+		<h1>Admin dashboard</h1>
+		<p>Administrative data is available only through server-enforced roles and row-level security.</p>
+	  </div>
+	  <div class="admin-safety glass-card" id="admin-safety">
+		<span class="service-icon">◈</span>
+		<div><h2>Admin access requires secure database policies</h2><p>Admin access is verified using trusted Supabase app metadata and matching row-level security policies.</p></div>
+	  </div>
+	  <div id="admin-dashboard" hidden>
+		<div class="admin-metrics">
+		  <article class="admin-metric"><span>Total requests</span><strong id="admin-request-total">—</strong></article>
+		  <article class="admin-metric"><span>Total users</span><strong id="admin-user-total">—</strong></article>
+		  <article class="admin-metric"><span>Projects</span><strong id="admin-project-total">—</strong></article>
+		  <article class="admin-metric"><span>Pending</span><strong id="admin-pending-total">—</strong></article>
+		  <article class="admin-metric"><span>In progress</span><strong id="admin-active-total">—</strong></article>
+		  <article class="admin-metric"><span>Completed</span><strong id="admin-completed-total">—</strong></article>
+		  <article class="admin-metric"><span>Revenue</span><strong id="admin-revenue-total">—</strong></article>
+		  <article class="admin-metric"><span>Outstanding</span><strong id="admin-pending-value">—</strong></article>
+		</div>
+		<div class="admin-dashboard-grid">
+		<section class="admin-activity glass-card" id="admin-requests">
+		  <div class="panel-heading"><div><span class="section-kicker">LATEST ACTIVITY</span><h2>Request management</h2></div></div>
+		  <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">Client</th><th scope="col">Service</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody id="admin-request-rows"></tbody></table></div>
+		  <p class="form-status" id="admin-status" role="status"></p>
+		</section>
+		<section class="admin-activity glass-card" id="admin-projects"><div class="panel-heading"><div><span class="section-kicker">PROJECTS</span><h2>Recent projects</h2></div></div><div id="admin-project-list" class="admin-project-list"><p class="empty-panel">No projects available.</p></div></section>
+		<section class="admin-activity glass-card" id="admin-conversations"><div class="panel-heading"><div><span class="section-kicker">MESSAGES</span><h2>Recent conversations</h2></div></div><p class="empty-panel">Conversation management will be connected when participant data is available.</p></section>
+		<section class="admin-activity glass-card" id="admin-finance"><div class="panel-heading"><div><span class="section-kicker">FINANCE</span><h2>Financial summary</h2></div></div><div class="admin-finance-summary"><p>Income: <strong id="admin-income-total">—</strong></p><p>Expenses: <strong id="admin-expenses-total">—</strong></p><p>Profit: <strong id="admin-profit-total">—</strong></p><p>Received: <strong id="admin-received-total">—</strong></p><p>Overdue invoices: <strong id="admin-overdue-total">—</strong></p></div></section>
+		<section class="admin-activity glass-card admin-placeholder-panel" id="admin-users"><span class="section-kicker">USERS</span><h2>User management</h2><p class="empty-panel">Detailed user management will be added with the protected administrative user operations.</p></section>
+		<section class="admin-activity glass-card admin-placeholder-panel" id="admin-reports"><span class="section-kicker">REPORTS</span><h2>Reports and indicators</h2><p class="empty-panel">Reports will appear here when the reporting queries are enabled.</p></section>
+		</div>
+	  </div>
+	  </div>
+	</div>
+  </main>
+</body>
+</html>

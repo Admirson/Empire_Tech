@@ -178,6 +178,7 @@
   let serviceRequests = [];
   let adminDashboardData = null;
   let testimonialIndex = 0;
+  let publishedTestimonials = [];
   let authMode = "signin";
   let activeFilter = "all";
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -330,9 +331,18 @@
   }
 
   function renderTestimonial() {
-    const list = testimonials[language] || testimonials.LI;
-    const [name, company, quote] = list[testimonialIndex % list.length];
-    $("#testimonial-card").innerHTML = `<div><div class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</div></div><div><blockquote class="testimonial-quote">${escapeHTML(quote)}</blockquote><div class="testimonial-author">${escapeHTML(name)}</div><div class="testimonial-company">${escapeHTML(company)}</div></div>`;
+    const list = publishedTestimonials;
+    if (!list.length) {
+      $("#testimonial-card").innerHTML = `<p class="empty-state">${escapeHTML(language === "LP" ? "Ainda não existem testemunhos publicados." : language === "LF" ? "Aucun témoignage publié pour le moment." : "No published testimonials yet.")}</p>`;
+      $("#testimonial-dots").innerHTML = "";
+      return;
+    }
+    const item = list[testimonialIndex % list.length];
+    const name = item.client_name || "Empire Tech client";
+    const company = item.company_name || "Client testimonial";
+    const quote = item.review || "";
+    const rating = Math.min(5, Math.max(0, Number(item.rating) || 5));
+    $("#testimonial-card").innerHTML = `<div><div class="testimonial-rating" aria-label="${rating} out of 5 stars">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</div></div><div><blockquote class="testimonial-quote">${escapeHTML(quote)}</blockquote><div class="testimonial-author">${escapeHTML(name)}</div><div class="testimonial-company">${escapeHTML(company)}</div></div>`;
     $("#testimonial-dots").innerHTML = list.map((_,index) => `<button class="${index === testimonialIndex ? "active" : ""}" aria-label="${language === "LP" ? "Testemunho " : language === "LF" ? "Témoignage " : "Testimonial "}${index + 1}"></button>`).join("");
     $$("#testimonial-dots button").forEach((button,index) => button.addEventListener("click", () => { testimonialIndex = index; renderTestimonial(); }));
   }
@@ -367,8 +377,8 @@
         price.textContent = new Intl.NumberFormat(document.documentElement.lang).format(value);
       });
     });
-    $("#testimonial-prev").addEventListener("click", () => { testimonialIndex = (testimonialIndex + testimonials[language].length - 1) % testimonials[language].length; renderTestimonial(); });
-    $("#testimonial-next").addEventListener("click", () => { testimonialIndex = (testimonialIndex + 1) % testimonials[language].length; renderTestimonial(); });
+    $("#testimonial-prev").addEventListener("click", () => { const length = publishedTestimonials.length || testimonials[language].length; testimonialIndex = (testimonialIndex + length - 1) % length; renderTestimonial(); });
+    $("#testimonial-next").addEventListener("click", () => { const length = publishedTestimonials.length || testimonials[language].length; testimonialIndex = (testimonialIndex + 1) % length; renderTestimonial(); });
     $("#menu-toggle").addEventListener("click", () => {
       const open = $("#main-nav").classList.toggle("open");
       $("#menu-toggle").setAttribute("aria-expanded", String(open));
@@ -455,28 +465,29 @@
     tasks = [];
     serviceRequests = [];
     adminDashboardData = null;
-    $("#portal").classList.remove("is-visible");
-    $("#admin-link").hidden = true;
-    $("#admin-dashboard").hidden = true;
-    $("#admin-safety").hidden = false;
-    $("#admin-request-total").textContent = "—";
-    $("#admin-user-total").textContent = "—";
-    $("#admin-project-total").textContent = "—";
-    $("#admin-request-rows").replaceChildren();
+    $("#portal")?.classList.remove("is-visible");
+    if ($("#admin-link")) $("#admin-link").hidden = true;
+    if ($("#admin-dashboard")) $("#admin-dashboard").hidden = true;
+    if ($("#admin-safety")) $("#admin-safety").hidden = false;
+    if ($("#admin-request-total")) $("#admin-request-total").textContent = "—";
+    if ($("#admin-user-total")) $("#admin-user-total").textContent = "—";
+    if ($("#admin-project-total")) $("#admin-project-total").textContent = "—";
+    $("#admin-request-rows")?.replaceChildren();
     setStatus($("#admin-status"), "");
-    $("#sign-out-button").hidden = true;
-    $("#auth-button").textContent = t("sign_in");
-    $("#task-list").innerHTML = `<p class="empty-panel">${escapeHTML(t("need_signin"))}</p>`;
-    $("#client-requests").innerHTML = `<p class="empty-panel">${escapeHTML(t("need_signin"))}</p>`;
-    $("#profile-form").reset();
-    $("#portal-user-name").textContent = "";
+    if ($("#sign-out-button")) $("#sign-out-button").hidden = true;
+    if ($("#auth-button")) $("#auth-button").textContent = t("sign_in");
+    if ($("#task-list")) $("#task-list").innerHTML = `<p class="empty-panel">${escapeHTML(t("need_signin"))}</p>`;
+    if ($("#client-requests")) $("#client-requests").innerHTML = `<p class="empty-panel">${escapeHTML(t("need_signin"))}</p>`;
+    $("#profile-form")?.reset();
+    if ($("#portal-user-name")) $("#portal-user-name").textContent = "";
     renderNotifications();
   }
 
   async function loadPortal() {
     if (!currentUser) return;
     $("#portal").classList.add("is-visible");
-    $("#portal-user-name").textContent = (profile && profile.full_name) ? `, ${profile.full_name.split(" ")[0]}` : "";
+    const displayName = (profile && profile.full_name) || currentUser.user_metadata?.full_name || currentUser.email || "";
+    $("#portal-user-name").textContent = displayName ? `, ${displayName.split(" ")[0]}` : "";
     $("#profile-avatar").textContent = ((profile && profile.full_name) || currentUser.email || "E").trim().charAt(0).toUpperCase();
     $("#profile-form").elements.full_name.value = (profile && profile.full_name) || currentUser.user_metadata?.full_name || "";
     $("#profile-form").elements.email.value = currentUser.email || "";
@@ -642,9 +653,9 @@
   }
 
   function initAuth() {
-    $("#auth-button").addEventListener("click", () => currentUser ? $("#portal").scrollIntoView({ behavior:"smooth" }) : openAuth("signin"));
-    $("#portal-link").addEventListener("click", () => currentUser ? $("#portal").scrollIntoView({ behavior:"smooth" }) : openAuth("signin"));
-    $("#footer-portal").addEventListener("click", () => currentUser ? $("#portal").scrollIntoView({ behavior:"smooth" }) : openAuth("signin"));
+    $("#auth-button").addEventListener("click", () => currentUser ? window.location.assign(window.EmpireAuth?.destinationFor(currentUser) || "portal.html") : openAuth("signin"));
+    $("#portal-link").addEventListener("click", (event) => { if (!currentUser) { event.preventDefault(); openAuth("signin"); } });
+    $("#footer-portal").addEventListener("click", (event) => { if (!currentUser) { event.preventDefault(); openAuth("signin"); } else window.location.assign("portal.html"); });
     $("#auth-close").addEventListener("click", () => $("#auth-dialog").close());
     $("#auth-dialog").addEventListener("click", (event) => {
       const rect = $("#auth-dialog").getBoundingClientRect();
@@ -673,13 +684,13 @@
             setStatus($("#auth-status"), t("auth_check_email"));
           } else {
             $("#auth-dialog").close();
-            await establishSession(result.user);
+            window.location.assign(window.EmpireAuth?.destinationFor(result.user) || "portal.html");
             toast(t("signed_in"), "success");
           }
         } else {
           const result = await window.EmpireSupabase.signIn({ email:$("#auth-email").value.trim(), password:$("#auth-password").value });
           $("#auth-dialog").close();
-          await establishSession(result.user);
+          window.location.assign(window.EmpireAuth?.destinationFor(result.user) || "portal.html");
           toast(t("signed_in"), "success");
         }
       } catch (error) {
@@ -687,14 +698,14 @@
         setStatus($("#auth-status"), error.message || t("auth_error"), true);
       } finally { submit.disabled = false; }
     });
-    $("#sign-out-button").addEventListener("click", async () => {
+    $("#sign-out-button")?.addEventListener("click", async () => {
       try {
         await window.EmpireSupabase.signOut();
         applyLoggedOut();
         toast(t("signed_out"), "success");
       } catch (error) { console.error("Sign out failed.", error); toast(error.message || t("auth_error"), "error"); }
     });
-    $("#profile-form").addEventListener("submit", async (event) => {
+    $("#profile-form")?.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!currentUser || !event.currentTarget.reportValidity()) return;
       try {
@@ -705,7 +716,7 @@
         toast(t("profile_saved"), "success");
       } catch (error) { console.error("Profile update failed.", error); setStatus($("#profile-status"), error.message || t("auth_error"), true); }
     });
-    $("#request-form").addEventListener("submit", async (event) => {
+    $("#request-form")?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
       if (!form.reportValidity()) return;
@@ -735,12 +746,13 @@
         setStatus($("#request-status"), t("request_sent"));
         serviceRequests = await window.EmpireSupabase.getRequests(currentUser.id);
         renderRequests();
-        $("#portal").classList.add("is-visible");
+        if ($("#portal")) $("#portal").classList.add("is-visible");
+        else window.location.assign("portal.html");
         toast(t("request_sent"), "success");
       } catch (error) { console.error("Could not submit project request.", error); setStatus($("#request-status"), error.message || t("auth_error"), true); }
       finally { submit.disabled = false; }
     });
-    $("#task-form").addEventListener("submit", async (event) => {
+    $("#task-form")?.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!currentUser) { openAuth("signin"); return; }
       const form = event.currentTarget;
@@ -757,21 +769,35 @@
       } catch (error) { console.error("Could not create task.", error); toast(error.message || t("auth_error"), "error"); }
       finally { button.disabled = false; }
     });
-    $("#task-search").addEventListener("input", renderTasks);
-    $("#task-filter").addEventListener("change", renderTasks);
+    $("#task-search")?.addEventListener("input", renderTasks);
+    $("#task-filter")?.addEventListener("change", renderTasks);
   }
 
   async function establishSession(user) {
     currentUser = user;
-    profile = await window.EmpireSupabase.getProfile(user);
     const admin = window.EmpireSupabase.isAdmin(user);
+    if ($("#auth-button")) $("#auth-button").textContent = t("nav_portal");
+    if ($("#admin-link")) $("#admin-link").hidden = !admin;
+    if (!$(`#portal`)) return;
     $("#portal").classList.add("is-visible");
-    $("#sign-out-button").hidden = false;
-    $("#auth-button").textContent = t("nav_portal");
-    $("#admin-link").hidden = !admin;
-    $("#admin-safety").hidden = admin;
-    $("#admin-dashboard").hidden = !admin;
-    await loadPortal();
+    if ($("#sign-out-button")) $("#sign-out-button").hidden = false;
+    if ($("#admin-safety")) $("#admin-safety").hidden = admin;
+    if ($("#admin-dashboard")) $("#admin-dashboard").hidden = !admin;
+    if ($("#portal-user-name")) $("#portal-user-name").textContent = user.user_metadata?.full_name ? `, ${user.user_metadata.full_name.split(" ")[0]}` : `, ${user.email || ""}`;
+
+    try {
+      profile = await window.EmpireSupabase.getProfile(user);
+    } catch (error) {
+      console.error("Could not load user profile.", error);
+      profile = { full_name: user.user_metadata?.full_name || "", email: user.email || "" };
+    }
+
+    try {
+      await loadPortal();
+    } catch (error) {
+      console.error("Could not load client portal data.", error);
+      setStatus($("#portal-status"), error.message || t("auth_error"), true);
+    }
   }
 
   async function bootstrapSupabase() {
@@ -782,6 +808,13 @@
       return;
     }
     try {
+      try {
+        publishedTestimonials = await window.EmpireSupabase.listPublishedTestimonials();
+        testimonialIndex = 0;
+        renderTestimonial();
+      } catch (error) {
+        console.warn("Could not load published testimonials.", error);
+      }
       const user = await window.EmpireSupabase.currentUser();
       if (user) await establishSession(user);
       window.EmpireSupabase.subscribeAuth(async (event, session) => {
@@ -804,7 +837,7 @@
     initThemeAndLanguage();
     initInteractions();
     initAuth();
-    $("#request-deadline").min = new Date().toISOString().slice(0, 10);
+    if ($("#request-deadline")) $("#request-deadline").min = new Date().toISOString().slice(0, 10);
     applyLoggedOut();
     bootstrapSupabase();
   });
