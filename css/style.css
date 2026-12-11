@@ -586,3 +586,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     color:#fff;
     font-size:.9rem;
 }
+
+.department-team{
+    margin-top:15px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.1);
+}
+
+.department-team h4{
+    color:#00bfff;
+    margin-bottom:12px;
+    font-size:.9rem;
+    text-transform:uppercase;
+}
+
+.department-team span{
+    display:block;
+    margin-bottom:8px;
+    color:#dbe7ff;
+    font-size:.95rem;
+}
