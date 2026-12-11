@@ -221,7 +221,7 @@
     renderAdminRequests();
     updateEstimate();
     if ($("#auth-dialog").open) setAuthMode(authMode);
-  }
+  }~
 
   function savePreference(key, value) {
     try { window.localStorage.setItem(key, value); } catch (error) { console.warn("Unable to save display preference.", error); }
@@ -310,14 +310,28 @@
     }[language];
     $("#apps-grid").innerHTML = apps.map(([name,key,mark],index) => `<article class="app-card"><div class="app-logo">${mark}</div><h3>${escapeHTML(name)}</h3><p>${escapeHTML(localized("apps",key))}</p><span class="app-type">${escapeHTML(types[index])}</span></article>`).join("");
   }
-
+  
   function renderDepartments() {
+    const grid = $("#departments-grid");
+
+    if (!grid) return;
+
     const labels = {
-      LI:["Cybersecurity Department","Game Creation Department","Web & App Development"],
-      LP:["Departamento de Cibersegurança","Departamento de Criação de Jogos","Desenvolvimento Web e Aplicações"],
-      LF:["Département cybersécurité","Département création de jeux","Développement web et applications"]
+        LI:["Cybersecurity Department","Game Creation Department","Web & App Development"],
+        LP:["Departamento de Cibersegurança","Departamento de Criação de Jogos","Desenvolvimento Web e Aplicações"],
+        LF:["Département cybersécurité","Département création de jeux","Développement web et applications"]
     }[language];
-    $("#departments-grid").innerHTML = departments.map((department,index) => `<article class="department-card"><span>${escapeHTML(labels[index])}</span><h3>${escapeHTML(department.head)}</h3><p>${language === "LP" ? "Responsável de departamento" : language === "LF" ? "Responsable du département" : "Department lead"}</p><div class="department-members">${department.members.map((member) => `<span>${escapeHTML(member)}</span>`).join("")}</div></article>`).join("");
+
+    grid.innerHTML = departments.map((department,index) => `
+        <article class="department-card">
+            <span>${escapeHTML(labels[index])}</span>
+            <h3>${escapeHTML(department.head)}</h3>
+            <p>${language === "LP" ? "Responsável de departamento" : language === "LF" ? "Responsable du département" : "Department lead"}</p>
+            <div class="department-members">
+                ${department.members.map(member => `<span>${escapeHTML(member)}</span>`).join("")}
+            </div>
+        </article>
+    `).join("");
   }
 
   function renderFaqs() {
