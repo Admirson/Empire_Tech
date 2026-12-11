@@ -547,3 +547,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     object-fit:cover;
     border-radius:16px;
 }
+
+.team-members{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:12px;
+    list-style:none;
+    padding:0;
+}
+
+.team-members li{
+    padding:6px 10px;
+    background:rgba(0,153,255,.15);
+    border:1px solid rgba(0,153,255,.3);
+    border-radius:20px;
+    font-size:.8rem;
+    color:#fff;
+}
