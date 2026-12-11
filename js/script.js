@@ -310,8 +310,8 @@
     }[language];
     $("#apps-grid").innerHTML = apps.map(([name,key,mark],index) => `<article class="app-card"><div class="app-logo">${mark}</div><h3>${escapeHTML(name)}</h3><p>${escapeHTML(localized("apps",key))}</p><span class="app-type">${escapeHTML(types[index])}</span></article>`).join("");
   }
-  
-  function renderDepartments() {
+
+  /*function renderDepartments() {
     const grid = $("#departments-grid");
 
     if (!grid) return;
@@ -333,6 +333,7 @@
         </article>
     `).join("");
   }
+    */
 
   function renderFaqs() {
     const list = faqs[language] || faqs.LI;
