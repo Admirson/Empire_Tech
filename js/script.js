@@ -212,7 +212,7 @@
     renderProjects();
     renderGames();
     renderApps();
-    renderDepartments();
+    //renderDepartments();
     renderFaqs();
     renderTestimonial();
     renderRequests();
