@@ -566,3 +566,56 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     color:#fff;
 }
 
+
+
+
+
+
+.departments-table{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top:50px;
+}
+
+.department-column{
+    background:rgba(8,20,40,.95);
+    border:1px solid rgba(0,153,255,.3);
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.department-header{
+    background:#0099ff;
+    color:#fff;
+    padding:18px;
+    text-align:center;
+}
+
+.department-header h3{
+    margin:0 0 10px;
+    font-size:1.2rem;
+}
+
+.department-header p{
+    margin:0;
+}
+
+.department-members{
+    padding:20px;
+}
+
+.department-members div{
+    padding:12px;
+    margin-bottom:10px;
+    background:rgba(255,255,255,.05);
+    border-radius:10px;
+    color:#fff;
+    text-align:center;
+}
+
+@media(max-width:900px){
+    .departments-table{
+        grid-template-columns:1fr;
+    }
+}
