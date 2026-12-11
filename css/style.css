@@ -566,36 +566,3 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     color:#fff;
 }
 
-.department-card{
-    overflow:hidden;
-}
-
-.department-card > div{
-    padding:15px;
-    background:rgba(4,15,35,.95);
-}
-
-.department-card h3{
-    margin:8px 0 12px;
-    color:#fff;
-}
-
-.department-card > div > span{
-    color:#00bfff;
-    font-size:.8rem;
-    text-transform:uppercase;
-    letter-spacing:1px;
-}
-
-.team-members{
-    margin-top:15px;
-    padding-top:15px;
-    border-top:1px solid rgba(255,255,255,.1);
-}
-
-.team-members li{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-height:32px;
-}
