@@ -532,36 +532,57 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .departments-grid-manual{
     display:flex;
     justify-content:center;
-    gap:2rem;
+    gap:30px;
     flex-wrap:wrap;
-    width:100%;
+    margin-top:40px;
 }
 
-.departments-grid-manual .leader-card{
-    width:280px;
+.department-card{
+    width:320px;
+    background:rgba(8,20,40,.95);
+    border:1px solid rgba(0,153,255,.2);
+    border-radius:20px;
+    overflow:hidden;
 }
 
-.leader-card img{
+.department-card img{
     width:100%;
-    height:320px;
+    height:350px;
     object-fit:cover;
-    border-radius:16px;
+    display:block;
+}
+
+.department-card > div{
+    padding:20px;
+}
+
+.department-card span{
+    color:#00bfff;
+    font-size:.8rem;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.department-card h3{
+    margin:10px 0 20px;
+    color:#fff;
+    font-size:1.6rem;
 }
 
 .team-members{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    margin-top:12px;
     list-style:none;
     padding:0;
+    margin:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
 }
 
 .team-members li{
-    padding:6px 10px;
     background:rgba(0,153,255,.15);
-    border:1px solid rgba(0,153,255,.3);
+    border:1px solid rgba(0,153,255,.35);
+    padding:8px 12px;
     border-radius:20px;
-    font-size:.8rem;
     color:#fff;
+    font-size:.9rem;
 }
