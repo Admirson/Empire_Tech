@@ -253,23 +253,39 @@
   }
 
   function initThemeAndLanguage() {
-    const savedLanguage = loadPreference("empire-language", "LI");
-    language = translations[savedLanguage] ? savedLanguage : "LI";
     const savedTheme = loadPreference("empire-theme", "dark");
-    document.body.classList.toggle("dark-mode", savedTheme === "dark");
-    $("#theme-toggle").querySelector(".theme-symbol").textContent = savedTheme === "dark" ? "☼" : "☾";
-    applyTranslation();
-    $("#language-select").addEventListener("change", (event) => {
-      language = translations[event.target.value] ? event.target.value : "LI";
-      savePreference("empire-language", language);
-      applyTranslation();
-    });
-    $("#theme-toggle").addEventListener("click", () => {
-      const dark = !document.body.classList.contains("dark-mode");
-      document.body.classList.toggle("dark-mode", dark);
-      $("#theme-toggle").querySelector(".theme-symbol").textContent = dark ? "☼" : "☾";
-      savePreference("empire-theme", dark ? "dark" : "light");
-    });
+
+      document.body.classList.toggle(
+          "dark-mode",
+          savedTheme === "dark"
+      );
+
+      const symbol = $("#theme-toggle")?.querySelector(".theme-symbol");
+
+      if (symbol) {
+          symbol.textContent =
+              savedTheme === "dark" ? "☼" : "☾";
+      }
+
+      $("#theme-toggle")?.addEventListener("click", () => {
+          const dark =
+              !document.body.classList.contains("dark-mode");
+
+          document.body.classList.toggle(
+              "dark-mode",
+              dark
+          );
+
+          if (symbol) {
+              symbol.textContent =
+                  dark ? "☼" : "☾";
+          }
+
+          savePreference(
+              "empire-theme",
+              dark ? "dark" : "light"
+          );
+      });
   }
 
   function renderProjects() {
