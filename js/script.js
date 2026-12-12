@@ -427,7 +427,7 @@
         setStatus($("#newsletter-status"), error.message || t("auth_error"), true);
       } finally { button.disabled = false; }
     });
-    $("#film-play").addEventListener("click", () => toast(t("film_unavailable")));
+    $("#film-play")?.addEventListener("click", () => toast(t("film_unavailable")));
     $("#back-to-top").addEventListener("click", () => window.scrollTo({ top:0, behavior:"smooth" }));
     window.addEventListener("scroll", () => $("#back-to-top").classList.toggle("visible", window.scrollY > 500), { passive:true });
     document.addEventListener("invalid", (event) => {
