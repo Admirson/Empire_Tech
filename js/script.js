@@ -221,7 +221,7 @@
     renderAdminRequests();
     updateEstimate();
     if ($("#auth-dialog").open) setAuthMode(authMode);
-  }~
+  }
 
   function savePreference(key, value) {
     try { window.localStorage.setItem(key, value); } catch (error) { console.warn("Unable to save display preference.", error); }
