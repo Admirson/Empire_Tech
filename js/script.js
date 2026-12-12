@@ -208,7 +208,7 @@
     });
     $$("[data-i18n-placeholder]").forEach((element) => { element.placeholder = t(element.dataset.i18nPlaceholder); });
     $$("[data-i18n-title]").forEach((element) => { element.title = t(element.dataset.i18nTitle); });
-    $("#language-select").value = language;
+    //$("#language-select").value = language;
     renderProjects();
     renderGames();
     renderApps();
